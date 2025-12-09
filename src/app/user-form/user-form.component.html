@@ -1,0 +1,49 @@
+<div style="border: 1px solid #ccc; padding: 15px; margin: 10px 0;">
+  <h3>{{ title }}</h3>
+  
+  <form [formGroup]="userForm" (ngSubmit)="onSubmit()">
+    <div>
+      <input formControlName="firstname" placeholder="First Name">
+      <div *ngIf="userForm.get('firstname')?.invalid && userForm.get('firstname')?.touched" 
+           style="color: red; font-size: 12px;">
+        First name is required
+      </div>
+    </div>
+
+    <div>
+      <input formControlName="lastname" placeholder="Last Name">
+      <div *ngIf="userForm.get('lastname')?.invalid && userForm.get('lastname')?.touched" 
+           style="color: red; font-size: 12px;">
+        Last name is required
+      </div>
+    </div>
+
+    <div>
+      <input formControlName="email" placeholder="Email">
+      <div *ngIf="userForm.get('email')?.invalid && userForm.get('email')?.touched" 
+           style="color: red; font-size: 12px;">
+        <span *ngIf="userForm.get('email')?.errors?.['required']">Email is required</span>
+        <span *ngIf="userForm.get('email')?.errors?.['email']">Invalid email</span>
+      </div>
+    </div>
+
+    <div>
+      <input formControlName="phone" placeholder="Phone">
+      <div *ngIf="userForm.get('phone')?.invalid && userForm.get('phone')?.touched" 
+           style="color: red; font-size: 12px;">
+        Phone is required
+      </div>
+    </div>
+
+    <div>
+      <input formControlName="username" placeholder="Username">
+      <div *ngIf="userForm.get('username')?.invalid && userForm.get('username')?.touched" 
+           style="color: red; font-size: 12px;">
+        Username is required
+      </div>
+    </div>
+
+    <button type="submit" [disabled]="userForm.invalid">Add User</button>
+  </form>
+  
+</div>

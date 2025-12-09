@@ -1,0 +1,24 @@
+<form [formGroup]="loginForm" (ngSubmit)="login()">
+  <div>
+    <label>Username:</label>
+    <input formControlName="username" placeholder="Enter username">
+    <div *ngIf="loginForm.get('username')?.invalid && loginForm.get('username')?.touched" 
+         style="color: red; font-size: 12px;">
+      <span *ngIf="loginForm.get('username')?.errors?.['required']">Username is required</span>
+      <span *ngIf="loginForm.get('username')?.errors?.['minlength']">Min 3 characters</span>
+    </div>
+  </div>
+
+  <div>
+    <label>Password:</label>
+    <input formControlName="password" type="password" placeholder="Enter password">
+    <div *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched" 
+         style="color: red; font-size: 12px;">
+      <span *ngIf="loginForm.get('password')?.errors?.['required']">Password is required</span>
+      <span *ngIf="loginForm.get('password')?.errors?.['minlength']">Min 3 characters</span>
+    </div>
+  </div>
+
+  <button type="submit" [disabled]="loginForm.invalid">Login</button>
+</form>
+
